@@ -50,6 +50,9 @@ except Exception:
 
 wasm = ROOT / 'godot_project/build/web/index.wasm'
 web_mb = wasm.stat().st_size / (1024 * 1024) if wasm.exists() else 0
+web_num = f'{web_mb:.0f} MB' if web_mb else '—'
+web_lbl = 'WebAssembly' if web_mb else 'build Web'
+web_hint = 'Web build siap' if web_mb else 'di zip terpisah'
 commit = subprocess.run(['git', 'rev-parse', '--short', 'HEAD'], cwd=ROOT, capture_output=True, text=True).stdout.strip() or '—'
 test_count = 76 if 'ALL CHECKS PASSED (76 ok)' in results['tests']['out'] else 0
 
@@ -321,8 +324,8 @@ html_doc = f'''<!DOCTYPE html>
 
   <div class="callout">
     <strong>Halaman ini harus dibuka lewat HTTP.</strong>
-    Dari folder proyek, jalankan:
-    <pre>cd "/Users/hersanda/SEMESTER 5/GRAFIKA KOMPUTER/Module4"
+    Dari folder proyek (folder yang berisi <code>dashboard.html</code>), jalankan:
+    <pre>cd "/path/ke/folder/Module4"
 python3 -m http.server 8000</pre>
     Lalu buka <a href="http://localhost:8000/dashboard.html">http://localhost:8000/dashboard.html</a>.
   </div>
@@ -334,7 +337,7 @@ python3 -m http.server 8000</pre>
       <div class="card"><span class="num">{test_count}</span><span class="lbl">tes lulus</span><span class="hint">ALL CHECKS PASSED</span></div>
       <div class="card"><span class="num">{pages}</span><span class="lbl">halaman laporan</span><span class="hint">PDF final</span></div>
       <div class="card"><span class="num">300</span><span class="lbl">frame Godot</span><span class="hint">headless exit 0</span></div>
-      <div class="card"><span class="num">{web_mb:.0f} MB</span><span class="lbl">WebAssembly</span><span class="hint">Web build siap</span></div>
+      <div class="card"><span class="num">{web_num}</span><span class="lbl">{web_lbl}</span><span class="hint">{web_hint}</span></div>
       <div class="card"><span class="num">{esc(commit)}</span><span class="lbl">commit Git</span><span class="hint">main branch</span></div>
     </div>
   </section>
