@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+out/
+.godot/
+godot_project/.godot/
+.DS_Store
+LAPORAN_MODUL4.html
+godot_project/build/web/
+dist/

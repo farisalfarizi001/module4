@@ -1,0 +1,18 @@
+PAGE log Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+PAGE log OpenGL API OpenGL ES 3.0 (WebGL 2.0 (OpenGL ES 3.0 Chromium)) - Compatibility - Using Device: WebKit - WebKit WebGL
+PAGE log Build configuration: Emscripten 4.0.20, single-threaded, no GDExtension support.
+PAGE log 3-bone FK angles = [25.0, -55.0, 70.0]
+PAGE log 3-bone IK angles = (24.99999, -55.0, 70.00001)
+PAGE log foot-slide: buggy speed = 1.5, correct speed = stride*rate = 1.0
+PAGE log Godot RzRyRx yaw=90 lock: max|M1-M2| = 0.00000004470348
+PAGE log Godot RzRyRx yaw=90 lock: max|M1-M3| = 0.00000002980232
+PAGE log Godot RxRzRy beta=90 lock: max|M1-M2| = 0.00000004470348
+PAGE log Godot RxRzRy gamma=90 (Y, not locked): max|M1-M2| = 0.0864924415946
+PAGE warn [.WebGL-0x13c09506800]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+PAGE warn [.WebGL-0x13c09506800]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+PAGE warn [.WebGL-0x13c09506800]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+PAGE warn [.WebGL-0x13c09506800]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)
+PAGE log IK pose angles = (24.99999, -55.0, 70.00001)
+PAGE log FK pose angles = [25.0, -55.0, 70.0]
+PAGE log foot-slide fix = true, scripted_speed = 1.0
+KEYBOARD_TEST_DONE

@@ -1,0 +1,12 @@
+{
+  "_comment": "Lab 2 student camera path: 7 control points on a 180-degree flyover around Pusaka3D, radius 9, base height 3, with a 1.5-unit height bump at the middle. Deterministic, no RNG. Samples: 7 points -> 61 points at samples_per_segment=10.",
+  "control_points": [
+    [9.000, 3.000, 0.000],
+    [7.794, 3.750, 4.500],
+    [4.500, 4.299, 7.794],
+    [0.000, 4.500, 9.000],
+    [-4.500, 4.299, 7.794],
+    [-7.794, 3.750, 4.500],
+    [-9.000, 3.000, 0.000]
+  ]
+}
