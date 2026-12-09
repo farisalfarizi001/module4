@@ -1,0 +1,716 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Output Dashboard — Modul 4 Grafika Komputer</title>
+<style>
+  :root {
+    --ink: #12263a;
+    --muted: #5b6b7c;
+    --line: #dbe4ec;
+    --bg: #f4f7fa;
+    --card: #ffffff;
+    --blue: #1f4e79;
+    --blue-soft: #e8f0f7;
+    --green: #1d7a4d;
+    --green-soft: #e5f5ec;
+    --amber: #9a6700;
+    --amber-soft: #fff4d6;
+    --shadow: 0 1px 2px rgba(18,38,58,.05), 0 10px 30px rgba(18,38,58,.06);
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    line-height: 1.55;
+  }
+  a { color: var(--blue); }
+  .wrap { width: min(1180px, calc(100% - 36px)); margin: 0 auto; padding: 28px 0 60px; }
+  .hero {
+    background: linear-gradient(135deg, #17365d 0%, #1f4e79 60%, #2c6a9e 100%);
+    color: #fff;
+    border-radius: 18px;
+    padding: 30px 32px 26px;
+    box-shadow: var(--shadow);
+  }
+  .badges { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+  .badge {
+    font-size: 11px; letter-spacing: .06em; text-transform: uppercase;
+    border: 1px solid rgba(255,255,255,.35); border-radius: 999px;
+    padding: 4px 10px; color: #dce9f5;
+  }
+  .hero h1 { margin: 0 0 4px; font-size: clamp(28px, 4vw, 44px); line-height: 1.1; letter-spacing: -.02em; }
+  .hero .sub { margin: 0 0 14px; font-size: 17px; color: #d7e5f2; }
+  .hero .meta { margin: 0; color: #c5d8e8; font-size: 13px; }
+  .hero .meta + .meta { margin-top: 2px; }
+  nav.toc {
+    display: flex; gap: 8px; flex-wrap: wrap; margin: 18px 0 0;
+  }
+  nav.toc a {
+    text-decoration: none; font-size: 13px; font-weight: 600;
+    color: var(--blue); background: #fff; border: 1px solid var(--line);
+    padding: 7px 12px; border-radius: 999px;
+  }
+  nav.toc a:hover { background: var(--blue-soft); }
+  section { margin-top: 34px; }
+  h2 {
+    font-size: 24px; line-height: 1.2; margin: 0 0 6px; color: #17365d;
+    letter-spacing: -.01em;
+  }
+  .section-lead { margin: 0 0 18px; color: var(--muted); max-width: 820px; }
+  .cards { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; }
+  .card {
+    background: var(--card); border: 1px solid var(--line); border-radius: 14px;
+    padding: 16px 16px 14px; box-shadow: var(--shadow);
+  }
+  .card .num { font-size: 28px; font-weight: 750; line-height: 1; color: var(--blue); letter-spacing: -.03em; }
+  .card .lbl { display: block; margin-top: 5px; color: var(--muted); font-size: 12px; }
+  .card .hint { display: block; margin-top: 9px; font-size: 11px; color: var(--green); font-weight: 650; }
+  .callout {
+    margin-top: 16px; background: var(--amber-soft); border: 1px solid #f0d38a;
+    border-radius: 12px; padding: 14px 16px; color: #5c4300; font-size: 14px;
+  }
+  .callout strong { color: #3f2f00; }
+  .callout code, .callout pre { background: #fff9e8; }
+  .callout pre { margin: 8px 0 0; padding: 10px 12px; border-radius: 8px; overflow-x: auto; font-size: 12px; color: #5c4300; }
+  .out-card {
+    background: var(--card); border: 1px solid var(--line); border-radius: 14px;
+    box-shadow: var(--shadow); margin: 12px 0; overflow: hidden;
+  }
+  .out-head {
+    display: flex; justify-content: space-between; gap: 16px; align-items: flex-start;
+    padding: 15px 18px; border-bottom: 1px solid var(--line);
+  }
+  .out-head h3 { margin: 0; font-size: 15px; color: #17365d; }
+  .out-head p { margin: 3px 0 0; color: var(--muted); font-size: 12.5px; }
+  .out-meta { display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
+  .pill {
+    display: inline-block; border-radius: 999px; padding: 3px 9px;
+    font-size: 11px; font-weight: 700; white-space: nowrap;
+  }
+  .pill.ok { background: var(--green-soft); color: var(--green); }
+  .pill.bad { background: #fde8e8; color: #9b1c1c; }
+  .pill.neutral { background: #eef3f8; color: var(--muted); }
+  details { padding: 0 18px 16px; }
+  summary {
+    cursor: pointer; list-style: none; color: var(--blue); font-weight: 650;
+    font-size: 13px; padding: 12px 0 10px; display: flex; align-items: center; gap: 6px;
+  }
+  summary::-webkit-details-marker { display: none; }
+  .chev { transition: transform .15s ease; }
+  details[open] .chev { transform: rotate(180deg); }
+  pre {
+    margin: 0; background: #0f1b2a; color: #d9e6f2; border-radius: 10px;
+    padding: 16px 18px; overflow-x: auto; font-size: 12px; line-height: 1.55;
+    font-family: "SFMono-Regular", Menlo, Consolas, monospace;
+    white-space: pre-wrap; overflow-wrap: anywhere;
+  }
+  .shots { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .shots figure {
+    margin: 0; background: var(--card); border: 1px solid var(--line);
+    border-radius: 14px; overflow: hidden; box-shadow: var(--shadow);
+  }
+  .shots img { display: block; width: 100%; height: auto; background: #0f1b2a; }
+  .shots figcaption { padding: 10px 14px 12px; display: flex; flex-direction: column; gap: 3px; }
+  .shots figcaption code { font-size: 11.5px; color: var(--blue); }
+  .shots figcaption span { font-size: 12.5px; color: var(--muted); }
+  .report-box {
+    background: var(--card); border: 1px solid var(--line); border-radius: 14px;
+    box-shadow: var(--shadow); overflow: hidden;
+  }
+  .report-box .bar {
+    display: flex; justify-content: space-between; gap: 12px; align-items: center;
+    padding: 12px 16px; border-bottom: 1px solid var(--line); font-size: 13px;
+  }
+  .report-box iframe { width: 100%; height: 820px; border: 0; display: block; background: #fff; }
+  .btn {
+    display: inline-block; text-decoration: none; background: var(--blue); color: #fff;
+    padding: 10px 15px; border-radius: 10px; font-weight: 700; font-size: 13px;
+    border: 0; cursor: pointer;
+  }
+  .btn:hover { background: #17365d; }
+  .btn.secondary { background: #fff; color: var(--blue); border: 1px solid var(--line); }
+  .web-card {
+    background: var(--card); border: 1px solid var(--line); border-radius: 14px;
+    box-shadow: var(--shadow); padding: 20px;
+    display: flex; justify-content: space-between; gap: 20px; align-items: center; flex-wrap: wrap;
+  }
+  .web-card h3 { margin: 0 0 4px; font-size: 17px; color: #17365d; }
+  .web-card p { margin: 0; color: var(--muted); font-size: 13px; }
+  .keys { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 10px; }
+  kbd {
+    background: #eef3f8; border: 1px solid #c9d6e3; border-bottom-width: 2px;
+    border-radius: 6px; padding: 1px 6px; font-size: 11px; font-family: inherit; font-weight: 700;
+  }
+  table { width: 100%; border-collapse: collapse; background: var(--card); border-radius: 12px; overflow: hidden; box-shadow: var(--shadow); font-size: 13px; }
+  th, td { text-align: left; padding: 10px 13px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { background: var(--blue-soft); color: #17365d; font-size: 12px; text-transform: uppercase; letter-spacing: .04em; }
+  tr:last-child td { border-bottom: 0; }
+  footer { margin-top: 40px; color: var(--muted); font-size: 12px; border-top: 1px solid var(--line); padding-top: 16px; }
+  footer code { font-size: 11.5px; }
+  @media (max-width: 900px) {
+    .cards { grid-template-columns: 1fr 1fr; }
+    .shots { grid-template-columns: 1fr; }
+    .hero { padding: 24px; }
+    .out-head { flex-direction: column; }
+    .out-meta { justify-content: flex-start; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <div class="badges">
+      <span class="badge">Praktikum Grafika Komputer</span>
+      <span class="badge">Modul 4</span>
+      <span class="badge">Labs 1–3</span>
+    </div>
+    <h1>Output Dashboard</h1>
+    <p class="sub">Animasi, Kinematika &amp; Game Engine</p>
+    <p class="meta">Hersanda · S1 Informatika Semester 5 · 9 Desember 2026</p>
+    <p class="meta">Python 3.11.0 · Godot 4.7.2.stable · macOS</p>
+  </header>
+
+  <nav class="toc">
+    <a href="#status">Ringkasan</a>
+    <a href="#python">Output Python</a>
+    <a href="#godot">Godot</a>
+    <a href="#visual">Screenshot</a>
+    <a href="#report">Laporan PDF</a>
+    <a href="#web">Web build</a>
+    <a href="#files">Berkas</a>
+  </nav>
+
+  <div class="callout">
+    <strong>Halaman ini harus dibuka lewat HTTP.</strong>
+    Dari folder proyek, jalankan:
+    <pre>cd "/Users/hersanda/SEMESTER 5/GRAFIKA KOMPUTER/Module4"
+python3 -m http.server 8000</pre>
+    Lalu buka <a href="http://localhost:8000/dashboard.html">http://localhost:8000/dashboard.html</a>.
+  </div>
+
+  <section id="status">
+    <h2>Ringkasan</h2>
+    <p class="section-lead">Semua angka di bawah diambil ulang saat halaman ini dibuat, bukan ditempel manual.</p>
+    <div class="cards">
+      <div class="card"><span class="num">76</span><span class="lbl">tes lulus</span><span class="hint">ALL CHECKS PASSED</span></div>
+      <div class="card"><span class="num">12</span><span class="lbl">halaman laporan</span><span class="hint">PDF final</span></div>
+      <div class="card"><span class="num">300</span><span class="lbl">frame Godot</span><span class="hint">headless exit 0</span></div>
+      <div class="card"><span class="num">38 MB</span><span class="lbl">WebAssembly</span><span class="hint">Web build siap</span></div>
+      <div class="card"><span class="num">08c5b4f</span><span class="lbl">commit Git</span><span class="hint">main branch</span></div>
+    </div>
+  </section>
+
+  <section id="python">
+    <h2>1. Output Python</h2>
+    <p class="section-lead">Semua perintah dijalankan ulang dari folder proyek. Klik <em>Lihat output lengkap</em> untuk membuka isi terminal.</p>
+    
+    <article class="out-card">
+      <div class="out-head">
+        <div>
+          <h3>python3 tests.py</h3>
+          <p>76 pengecekan: 40 acuan modul + 36 tambahan Lab 1–2.</p>
+        </div>
+        <div class="out-meta">
+          <span class="pill ok">exit 0</span>
+          <span class="pill neutral">0.0 s</span>
+        </div>
+      </div>
+      <details open>
+        <summary>Lihat output lengkap <span class="chev">▾</span></summary>
+        <pre>[ok] E1 fk shoulder (0.0): got=0.0 want=0.0
+[ok] E1 fk shoulder (0.0): got=0.0 want=0.0
+[ok] E1 fk elbow (2.598): got=2.598076211353316 want=2.598
+[ok] E1 fk elbow (1.5): got=1.4999999999999998 want=1.5
+[ok] E1 fk hand (2.598): got=2.598076211353316 want=2.598
+[ok] E1 fk hand (3.5): got=3.5 want=3.5
+[ok] E1 fk elbow global angle: got=30.0 want=30.0
+[ok] E1 fk hand global angle: got=90.0 want=90.0
+[ok] E2 ik theta1: got=-13.178679239299779 want=-13.18
+[ok] E2 ik theta2: got=70.52877936550931 want=70.53
+[ok] E2 ik FK-of-solution (4.0): got=3.9999999999999996 want=4.0
+[ok] E2 ik FK-of-solution (1.0): got=1.0 want=1.0
+[ok] unreachable target correctly raises UnreachableTarget
+[ok] E3 catmull-rom q(0.5) (3.0): got=3.0 want=3.0
+[ok] E3 catmull-rom q(0.5) (1.0): got=1.0 want=1.0
+[ok] camera_path.json control point count: got=5 want=5
+[ok] camera path starts at first control point (8.0): got=8.0 want=8.0
+[ok] camera path starts at first control point (3.0): got=3.0 want=3.0
+[ok] camera path starts at first control point (0.0): got=0.0 want=0.0
+[ok] camera path ends at last control point (-8.0): got=-8.0 want=-8.0
+[ok] camera path ends at last control point (3.0): got=3.0 want=3.0
+[ok] camera path ends at last control point (0.0): got=0.0 want=0.0
+[ok] E4 slerp(id, yaw90, 0.4) (0.9511): got=0.9510565162951536 want=0.9511
+[ok] E4 slerp(id, yaw90, 0.4) (0.0): got=0.0 want=0.0
+[ok] E4 slerp(id, yaw90, 0.4) (0.309): got=0.3090169943749474 want=0.309
+[ok] E4 slerp(id, yaw90, 0.4) (0.0): got=0.0 want=0.0
+[ok] E4 slerp result angle: got=35.99999999999997 want=36.0
+[ok] slerp t=0 -&gt; q0 (1.0): got=1.0 want=1.0
+[ok] slerp t=0 -&gt; q0 (0.0): got=0.0 want=0.0
+[ok] slerp t=0 -&gt; q0 (0.0): got=0.0 want=0.0
+[ok] slerp t=0 -&gt; q0 (0.0): got=0.0 want=0.0
+[ok] slerp t=1 -&gt; q1 (0.7071067811865476): got=0.7071067811865476 want=0.7071067811865476
+[ok] slerp t=1 -&gt; q1 (0.0): got=0.0 want=0.0
+[ok] slerp t=1 -&gt; q1 (0.7071067811865475): got=0.7071067811865475 want=0.7071067811865475
+[ok] slerp t=1 -&gt; q1 (0.0): got=0.0 want=0.0
+[ok] gimbal lock: pitch/roll trade-off invisible (pair 1): got=1.1102230246251565e-16 want=0.0
+[ok] gimbal lock: pitch/roll trade-off invisible (pair 2): got=1.0632884247878856e-17 want=0.0
+[ok] foot-slide bug, buggy speed, t=5s: got=2.5 want=2.5
+[ok] foot-slide bug, fixed speed, t=5s: got=0.0 want=0.0
+[ok] foot-slide gap grows monotonically in the buggy case
+[ok] Lab1 my chain base (0.0): got=0.0 want=0.0
+[ok] Lab1 my chain base (0.0): got=0.0 want=0.0
+[ok] Lab1 my chain elbow (32.627): got=32.6270803333194 want=32.627
+[ok] Lab1 my chain elbow (15.214): got=15.21425742266518 want=15.214
+[ok] Lab1 my chain wrist (56.876): got=56.87579163928368 want=56.876
+[ok] Lab1 my chain wrist (1.214): got=1.214257422665181 want=1.214
+[ok] Lab1 my chain tip (67.6): got=67.60041384294938 want=67.6
+[ok] Lab1 my chain tip (10.213): got=10.21328395827673 want=10.213
+[ok] Lab1 my chain global angle 1: got=25.0 want=25.0
+[ok] Lab1 my chain global angle 2: got=-30.0 want=-30.0
+[ok] Lab1 my chain global angle 3: got=40.0 want=40.0
+[ok] Lab2 IK elbow-up theta1: got=-13.178679239299779 want=-13.18
+[ok] Lab2 IK elbow-up theta2: got=70.52877936550931 want=70.53
+[ok] Lab2 IK elbow-down theta1: got=41.25116617515273 want=41.25
+[ok] Lab2 IK elbow-down theta2: got=-70.52877936550931 want=-70.53
+[ok] Lab2 IK elbow-down FK error: got=1.1102230246251565e-16 want=0.0
+[ok] Lab2 my camera path control point count: got=7 want=7
+[ok] Lab2 my camera path sample count: got=61 want=61
+[ok] Lab2 my path starts at first control point (9.0): got=9.0 want=9.0
+[ok] Lab2 my path starts at first control point (3.0): got=3.0 want=3.0
+[ok] Lab2 my path starts at first control point (0.0): got=0.0 want=0.0
+[ok] Lab2 my path ends at last control point (-9.0): got=-9.0 want=-9.0
+[ok] Lab2 my path ends at last control point (3.0): got=3.0 want=3.0
+[ok] Lab2 my path ends at last control point (0.0): got=0.0 want=0.0
+[ok] Lab2 my path passes control point 4 (0.0): got=0.0 want=0.0
+[ok] Lab2 my path passes control point 4 (4.5): got=4.5 want=4.5
+[ok] Lab2 my path passes control point 4 (9.0): got=9.0 want=9.0
+[ok] Lab2 alt order beta=90 lock pair 1: got=1.1102230246251565e-16 want=0.0
+[ok] Lab2 alt order beta=90 lock pair 2: got=1.0632884247878856e-17 want=0.0
+[ok] Lab2 alt order gamma=90 is NOT locked: got=0.08649243491927217 want=0.086492
+[ok] Lab2 alt order matrix[2][0]: got=0.17364817766693033 want=0.17364817766693033
+[ok] quat drift without renormalisation = 4.48e-13
+[ok] quat drift with renormalisation    = 0.00e+00
+[ok] Lab2 variable stride authored distance at t=5s: got=6.0 want=6.0
+[ok] Lab2 variable stride constant-speed gap at t=5s: got=-1.0 want=-1.0
+[ok] Lab2 variable stride follow-the-animation gap at t=5s: got=0.0 want=0.0
+
+ALL CHECKS PASSED (76 ok)</pre>
+      </details>
+    </article>
+    
+    <article class="out-card">
+      <div class="out-head">
+        <div>
+          <h3>python3 my_lab4.py</h3>
+          <p>Rincian Lab 1–2: FK 3-bone, IK dua solusi, spline, quaternion, foot-slide.</p>
+        </div>
+        <div class="out-meta">
+          <span class="pill ok">exit 0</span>
+          <span class="pill neutral">0.0 s</span>
+        </div>
+      </div>
+      <details>
+        <summary>Lihat output lengkap <span class="chev">▾</span></summary>
+        <pre>Module 4 - student lab evidence
+Python: 3.11.0
+
+========================================================================
+LAB 1 - rantai 3-bone sendiri: lampu meja artikulasi (cm)
+========================================================================
+Rancangan awal; ganti angka di fk.py dengan hasil ukur lampu/arm Anda.
+
+link  panjang    lokal   global     x (cm)     y (cm)
+base        -        -        -      0.000      0.000
+   1     36.0     25.0     25.0     32.627     15.214
+   2     28.0    -55.0    -30.0     56.876      1.214
+   3     14.0     70.0     40.0     67.600     10.213
+
+Hitungan tangan (cos/sin derajat, bukan radian):
+  link 1: sudut global =   25.0 deg, dx = 36.0*cos(25.0) =   32.627, dy = 36.0*sin(25.0) =   15.214
+  link 2: sudut global =  -30.0 deg, dx = 28.0*cos(-30.0) =   24.249, dy = 28.0*sin(-30.0) =  -14.000
+  link 3: sudut global =   40.0 deg, dx = 14.0*cos(40.0) =   10.725, dy = 14.0*sin(40.0) =    8.999
+
+  tip tangan = (67.600, 10.213) cm
+  fk.py      = (67.600, 10.213) cm
+  error      = 0.00e+00 cm
+
+========================================================================
+LAB 2 - IK aturan cosinus: dua solusi cermin, target (4, 1)
+========================================================================
+d = sqrt(4^2+1^2) = 4.123106
+cos(theta2) = (d^2 - 3^2 - 2^2)/(2*3*2) = 0.333333 = 1/3
+theta2 = +/- arccos(1/3) = +/- 70.53 deg
+reachability: |3-2| &lt;= 4.123 &lt;= 3+2  -&gt;  True
+
+solusi          theta1    theta2      FK x      FK y      error
+elbow-up        -13.18     70.53     4.000     1.000   4.44e-16
+elbow-down       41.25    -70.53     4.000     1.000   1.11e-16
+
+========================================================================
+LAB 2 - spline Catmull-Rom pada 7 titik kontrol sendiri
+========================================================================
+control points (x, y, z):
+  P0 = (  9.000,  3.000,   0.000)
+  P1 = (  7.794,  3.750,   4.500)
+  P2 = (  4.500,  4.299,   7.794)
+  P3 = (  0.000,  4.500,   9.000)
+  P4 = ( -4.500,  4.299,   7.794)
+  P5 = ( -7.794,  3.750,   4.500)
+  P6 = ( -9.000,  3.000,   0.000)
+
+7 control points -&gt; 61 samples; full table: /Users/hersanda/SEMESTER 5/GRAFIKA KOMPUTER/Module4/data/my_camera_path_samples.csv
+
+selected samples:
+idx seg    t        x       y        z
+  0   0  0.0    9.000   3.000    0.000
+  1   0  0.1    8.938   3.046    0.273
+  2   0  0.2    8.869   3.105    0.631
+  3   0  0.3    8.793   3.176    1.057
+  4   0  0.4    8.705   3.256    1.534
+  5   0  0.5    8.603   3.341    2.044
+  6   0  0.6    8.485   3.428    2.571
+  7   0  0.7    8.347   3.516    3.097
+  8   0  0.8    8.188   3.601    3.605
+  9   0  0.9    8.005   3.680    4.079
+ 20   2  0.0    4.500   4.299    7.794
+ 30   3  0.0    0.000   4.500    9.000
+ 40   4  0.0   -4.500   4.299    7.794
+ 50   5  0.0   -7.794   3.750    4.500
+ 55   5  0.5   -8.603   3.341    2.044
+ 56   5  0.6   -8.705   3.256    1.534
+ 57   5  0.7   -8.793   3.176    1.057
+ 58   5  0.8   -8.869   3.105    0.631
+ 59   5  0.9   -8.938   3.046    0.273
+ 60   5  1.0   -9.000   3.000    0.000
+
+========================================================================
+LAB 2 - gimbal lock: urutan asli vs urutan alternatif Rx Rz Ry
+========================================================================
+Urutan asli R = Rz(roll) Ry(yaw) Rx(pitch): sumbu tengah = Y (yaw)
+  yaw=90, (pitch,roll)=(20,10) vs (15,5): max diff = 1.11e-16
+  yaw=90, (pitch,roll)=(20,10) vs (10,0): max diff = 1.06e-17
+  -&gt; hanya pitch-roll yang teramati; satu DOF hilang.
+
+Urutan alternatif R = Rx(alpha) Rz(beta) Ry(gamma): sumbu tengah = Z (beta)
+  beta=90, (alpha,gamma)=(20,10) vs (15,5): max diff = 1.11e-16
+  beta=90, (alpha,gamma)=(20,10) vs (10,0): max diff = 1.06e-17
+  kontrol negatif gamma=90: max diff = 0.086492  -&gt; Y bukan sumbu lock
+
+Bukti aljabar: pada beta=90, Rx(alpha) Rz(90) Ry(gamma) = Rx(alpha-gamma) Rz(90).
+  M(20,90,10) =
+     0.000000 -1.000000  0.000000
+     0.984808  0.000000 -0.173648
+     0.173648  0.000000  0.984808
+  elemen [2][0] = sin(10 deg) = 0.173648
+
+========================================================================
+LAB 2 - diagnosis foot-slide dan variasi stride di tengah jalan
+========================================================================
+Bug konstan: root 1.5 m/s vs animasi 1.0 m/s
+   t     root   animasi      gap
+   0     0.00      0.00    +0.00
+   1     1.50      1.00    +0.50
+   2     3.00      2.00    +1.00
+   3     4.50      3.00    +1.50
+   4     6.00      4.00    +2.00
+   5     7.50      5.00    +2.50
+
+perbaikan: scripted_speed = stride_per_cycle * cycle_rate = 1.0 m/s
+  gap pada t=5 s: buggy=+2.50 m, fixed=+0.00 m
+
+Stride berubah 1.0 -&gt; 1.4 m/cycle pada t=2.5 s:
+   t   animasi  root 1.0      gap
+ 0.0      0.00      0.00    +0.00
+ 1.0      1.00      1.00    +0.00
+ 2.0      2.00      2.00    +0.00
+ 2.5      2.50      2.50    +0.00
+ 3.0      3.20      3.00    -0.20
+ 4.0      4.60      4.00    -0.60
+ 5.0      6.00      5.00    -1.00
+  jika root mengikuti stride animasi: gap t=5 s = +0.00 m
+
+========================================================================
+LAB 2 - drift norm quaternion tanpa / dengan renormalisasi
+========================================================================
+  20.000 komposisi tanpa renormalisasi: |norm-1| = 4.48e-13
+  20.000 komposisi, renormalisasi tiap 100: |norm-1| = 0.00e+00
+  slerp() sendiri selalu menormalisasi hasilnya; ini demo untuk komposisi manual.
+
+Done. Then run: python tests.py</pre>
+      </details>
+    </article>
+    
+    <article class="out-card">
+      <div class="out-head">
+        <div>
+          <h3>python3 fk.py</h3>
+          <p>Posisi siku, pergelangan, dan ujung rantai lampu 3-bone.</p>
+        </div>
+        <div class="out-meta">
+          <span class="pill ok">exit 0</span>
+          <span class="pill neutral">0.0 s</span>
+        </div>
+      </div>
+      <details>
+        <summary>Lihat output lengkap <span class="chev">▾</span></summary>
+        <pre>shoulder = (0.000, 0.000)
+elbow    = (2.598, 1.500)   global angle = 30.0 deg
+hand     = (2.598, 3.500)   global angle = 90.0 deg
+
+-- my 3-bone desk-lamp chain (lengths in cm) --
+base   = (  0.000,   0.000)
+elbow  = ( 32.627,  15.214)   global angle =    25.0 deg
+wrist  = ( 56.876,   1.214)   global angle =   -30.0 deg
+tip    = ( 67.600,  10.213)   global angle =    40.0 deg</pre>
+      </details>
+    </article>
+    
+    <article class="out-card">
+      <div class="out-head">
+        <div>
+          <h3>python3 ik.py</h3>
+          <p>Solusi IK elbow-up dan elbow-down, diverifikasi dengan FK.</p>
+        </div>
+        <div class="out-meta">
+          <span class="pill ok">exit 0</span>
+          <span class="pill neutral">0.0 s</span>
+        </div>
+      </div>
+      <details>
+        <summary>Lihat output lengkap <span class="chev">▾</span></summary>
+        <pre>target       = (4.000, 1.000)
+theta1 (shoulder) = -13.18 deg
+theta2 (elbow)    = 70.53 deg
+FK(theta1,theta2) = (4.000, 1.000)  &lt;- should match target
+position error    = 4.44e-16
+
+-- both mirror solutions for the same target (lab 2 fix) --
+elbow-up   theta1=  -13.18 deg  theta2=   70.53 deg  FK=(4.000,1.000)  error=4.44e-16
+elbow-down theta1=   41.25 deg  theta2=  -70.53 deg  FK=(4.000,1.000)  error=1.11e-16</pre>
+      </details>
+    </article>
+    
+    <article class="out-card">
+      <div class="out-head">
+        <div>
+          <h3>python3 spline.py</h3>
+          <p>Evaluasi Catmull–Rom q(0.5) dan sampling jalur kamera.</p>
+        </div>
+        <div class="out-meta">
+          <span class="pill ok">exit 0</span>
+          <span class="pill neutral">0.0 s</span>
+        </div>
+      </div>
+      <details>
+        <summary>Lihat output lengkap <span class="chev">▾</span></summary>
+        <pre>q(0.5) on segment P1-&gt;P2 = (3.000, 1.000)
+camera_path.json: 5 control points -&gt; 41 sampled points
+path start = (8.000, 3.000, 0.000)
+path end   = (-8.000, 3.000, 0.000)
+
+my_camera_path.json: 7 control points -&gt; 61 sampled points
+my path start = (9.000, 3.000, 0.000)
+my path end   = (-9.000, 3.000, 0.000)
+first 5 sampled points:
+  [00] t=0.0  (  9.000,  3.000,   0.000)
+  [01] t=0.1  (  8.938,  3.046,   0.273)
+  [02] t=0.2  (  8.869,  3.105,   0.631)
+  [03] t=0.3  (  8.793,  3.176,   1.057)
+  [04] t=0.4  (  8.705,  3.256,   1.534)</pre>
+      </details>
+    </article>
+    
+    <article class="out-card">
+      <div class="out-head">
+        <div>
+          <h3>python3 quaternion.py</h3>
+          <p>Slerp, gimbal lock, urutan Euler alternatif, dan drift norm.</p>
+        </div>
+        <div class="out-meta">
+          <span class="pill ok">exit 0</span>
+          <span class="pill neutral">0.0 s</span>
+        </div>
+      </div>
+      <details>
+        <summary>Lihat output lengkap <span class="chev">▾</span></summary>
+        <pre>slerp(identity, yaw90, t=0.4) = (0.9511, 0.0000, 0.3090, 0.0000)
+  -&gt; axis (0.0, 1.0, 0.0), angle 36.00 deg (expect 36.00 deg = 0.4 x 90)
+gimbal lock: max|M(20,90,10) - M(15,90,5)| = 1.11e-16
+gimbal lock: max|M(20,90,10) - M(10,90,0)| = 1.06e-17
+  -&gt; both ~0: at yaw=90, only (pitch-roll) matters -- one DOF is lost
+
+-- alternative order R = Rx(alpha) Rz(beta) Ry(gamma) --
+gimbal lock at beta=90: max|M(20,90,10) - M(15,90,5)| = 1.11e-16
+gimbal lock at beta=90: max|M(20,90,10) - M(10,90,0)| = 1.06e-17
+negative control at gamma=90: max|M(20,10,90) - M(15,5,90)| = 8.65e-02
+  -&gt; Z (beta) is the lock axis; Y (gamma) is not</pre>
+      </details>
+    </article>
+    
+    <article class="out-card">
+      <div class="out-head">
+        <div>
+          <h3>python3 foot_slide_bug.py</h3>
+          <p>Diagnosis foot-slide: bug 1.5 m/s vs perbaikan 1.0 m/s.</p>
+        </div>
+        <div class="out-meta">
+          <span class="pill ok">exit 0</span>
+          <span class="pill neutral">0.0 s</span>
+        </div>
+      </div>
+      <details>
+        <summary>Lihat output lengkap <span class="chev">▾</span></summary>
+        <pre>-- buggy: scripted_speed = 1.5 m/s, animation authors 1.0 m/s of travel --
+  t=0s  root=0.00 m  animation=0.00 m  foot-slide=+0.00 m
+  t=1s  root=1.50 m  animation=1.00 m  foot-slide=+0.50 m
+  t=2s  root=3.00 m  animation=2.00 m  foot-slide=+1.00 m
+  t=3s  root=4.50 m  animation=3.00 m  foot-slide=+1.50 m
+  t=4s  root=6.00 m  animation=4.00 m  foot-slide=+2.00 m
+  t=5s  root=7.50 m  animation=5.00 m  foot-slide=+2.50 m
+
+-- fixed: scripted_speed set to STRIDE_PER_CYCLE * CYCLE_RATE = 1.0 m/s --
+  t=0s  root=0.00 m  animation=0.00 m  foot-slide=+0.00 m
+  t=1s  root=1.00 m  animation=1.00 m  foot-slide=+0.00 m
+  t=2s  root=2.00 m  animation=2.00 m  foot-slide=+0.00 m
+  t=3s  root=3.00 m  animation=3.00 m  foot-slide=+0.00 m
+  t=4s  root=4.00 m  animation=4.00 m  foot-slide=+0.00 m
+  t=5s  root=5.00 m  animation=5.00 m  foot-slide=+0.00 m
+
+foot-slide after 5 s: buggy = 2.50 m, fixed = 0.00 m
+
+-- Lab 2 extension: stride changes from 1.0 to 1.4 m/cycle at t=2.5 s --
+  t=0.0s  authored= 0.00 m  constant-root= 0.00 m  gap=+0.00 m
+  t=1.0s  authored= 1.00 m  constant-root= 1.00 m  gap=+0.00 m
+  t=2.0s  authored= 2.00 m  constant-root= 2.00 m  gap=+0.00 m
+  t=2.5s  authored= 2.50 m  constant-root= 2.50 m  gap=+0.00 m
+  t=3.0s  authored= 3.20 m  constant-root= 3.00 m  gap=-0.20 m
+  t=4.0s  authored= 4.60 m  constant-root= 4.00 m  gap=-0.60 m
+  t=5.0s  authored= 6.00 m  constant-root= 5.00 m  gap=-1.00 m
+  follow-the-stride gap at t=5 s: +0.00 m</pre>
+      </details>
+    </article>
+  </section>
+
+  <section id="godot">
+    <h2>2. Output Godot headless</h2>
+    <p class="section-lead">Dijalankan dengan Godot 4.7.2, 300 frame, tanpa jendela. Ini output numerik yang sama dengan yang tercatat di laporan §6.3.</p>
+    
+    <article class="out-card">
+      <div class="out-head">
+        <div>
+          <h3>Godot --headless --path godot_project --quit-after 300</h3>
+          <p>FK/IK 3-bone, foot-slide, dan empat perbandingan matriks gimbal lock.</p>
+        </div>
+        <div class="out-meta">
+          <span class="pill ok">exit 0</span>
+          <span class="pill neutral">2.9 s</span>
+        </div>
+      </div>
+      <details open>
+        <summary>Lihat output lengkap <span class="chev">▾</span></summary>
+        <pre>Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+3-bone FK angles = [25.0, -55.0, 70.0]
+3-bone IK angles = (24.99999, -55.0, 70.00001)
+foot-slide: buggy speed = 1.5, correct speed = stride*rate = 1.0
+Godot RzRyRx yaw=90 lock: max|M1-M2| = 0.00000004470348
+Godot RzRyRx yaw=90 lock: max|M1-M3| = 0.00000002980232
+Godot RxRzRy beta=90 lock: max|M1-M2| = 0.00000004470348
+Godot RxRzRy gamma=90 (Y, not locked): max|M1-M2| = 0.0864924415946</pre>
+      </details>
+    </article>
+  </section>
+
+  <section id="visual">
+    <h2>3. Bukti visual</h2>
+    <p class="section-lead">Empat tangkapan layar dari build Web yang dimuat di Chrome 158 headless (WebGL2/SwiftShader). Klik gambar untuk membuka ukuran penuh.</p>
+    <div class="shots">
+      
+  <figure>
+    <a href="godot_project/build/screenshots/01_spline_camera.png" target="_blank" rel="noopener">
+      <img src="godot_project/build/screenshots/01_spline_camera.png" alt="Kamera spline — candi, lengan 3-bone, walker">
+    </a>
+    <figcaption><code>01_spline_camera.png</code><span>Kamera spline — candi, lengan 3-bone, walker</span></figcaption>
+  </figure>
+
+  <figure>
+    <a href="godot_project/build/screenshots/02_overview_after_C.png" target="_blank" rel="noopener">
+      <img src="godot_project/build/screenshots/02_overview_after_C.png" alt="Setelah tombol C — kamera overview">
+    </a>
+    <figcaption><code>02_overview_after_C.png</code><span>Setelah tombol C — kamera overview</span></figcaption>
+  </figure>
+
+  <figure>
+    <a href="godot_project/build/screenshots/03_arm_after_Space.png" target="_blank" rel="noopener">
+      <img src="godot_project/build/screenshots/03_arm_after_Space.png" alt="Setelah Space — pose IK/FK">
+    </a>
+    <figcaption><code>03_arm_after_Space.png</code><span>Setelah Space — pose IK/FK</span></figcaption>
+  </figure>
+
+  <figure>
+    <a href="godot_project/build/screenshots/04_foot_fix_after_F.png" target="_blank" rel="noopener">
+      <img src="godot_project/build/screenshots/04_foot_fix_after_F.png" alt="Setelah F — penanda kaki hijau">
+    </a>
+    <figcaption><code>04_foot_fix_after_F.png</code><span>Setelah F — penanda kaki hijau</span></figcaption>
+  </figure>
+    </div>
+  </section>
+
+  <section id="report">
+    <h2>4. Laporan PDF</h2>
+    <p class="section-lead">Laporan final 12 halaman. Kalau PDF tidak muncul di iframe, buka di tab baru.</p>
+    <div class="report-box">
+      <div class="bar">
+        <strong>LAPORAN_MODUL4.pdf</strong>
+        <a class="btn secondary" href="LAPORAN_MODUL4.pdf" target="_blank" rel="noopener">Buka PDF di tab baru</a>
+      </div>
+      <iframe src="LAPORAN_MODUL4.pdf#view=FitH" title="Laporan Praktikum Modul 4"></iframe>
+    </div>
+  </section>
+
+  
+  <section id="web">
+    <h2>5. Build Web Godot</h2>
+    <p class="section-lead">Build HTML5 non-threaded. Tekan tombol untuk membuka scene interaktif di tab baru; tunggu wasm 38 MB selesai dimuat.</p>
+    <div class="web-card">
+      <div>
+        <h3>Scene interaktif: arm, candi, walker, gimbal</h3>
+        <p>Gunakan keyboard setelah canvas aktif.</p>
+        <div class="keys"><kbd>C</kbd><span>ganti kamera</span> <kbd>Space</kbd><span>IK/FK</span> <kbd>F</kbd><span>foot-slide</span></div>
+      </div>
+      <a class="btn" href="godot_project/build/web/index.html" target="_blank" rel="noopener">Buka build Web →</a>
+    </div>
+  </section>
+
+  <section id="files">
+    <h2>6. Berkas</h2>
+    <p class="section-lead">Semua tautan relatif terhadap folder proyek ini.</p>
+    <table>
+      <thead><tr><th>Berkas</th><th>Isi</th></tr></thead>
+      <tbody><tr><td><a href="LAPORAN_MODUL4.pdf" target="_blank" rel="noopener"><code>LAPORAN_MODUL4.pdf</code></a></td><td>Laporan final 12 halaman</td></tr>
+<tr><td><a href="LAPORAN_MODUL4.md" target="_blank" rel="noopener"><code>LAPORAN_MODUL4.md</code></a></td><td>Sumber laporan Markdown</td></tr>
+<tr><td><a href="data/my_lab4_output.txt" target="_blank" rel="noopener"><code>data/my_lab4_output.txt</code></a></td><td>Transkrip output Lab 1–2</td></tr>
+<tr><td><a href="data/my_camera_path_samples.csv" target="_blank" rel="noopener"><code>data/my_camera_path_samples.csv</code></a></td><td>61 sampel jalur kamera</td></tr>
+<tr><td><a href="godot_project/VERIFIKASI.md" target="_blank" rel="noopener"><code>godot_project/VERIFIKASI.md</code></a></td><td>Langkah verifikasi Godot</td></tr>
+<tr><td><a href="godot_project/PREDIKSI_LAB3.md" target="_blank" rel="noopener"><code>godot_project/PREDIKSI_LAB3.md</code></a></td><td>Prediksi sebelum scene diuji</td></tr>
+<tr><td><a href="godot_project/build/web/index.html" target="_blank" rel="noopener"><code>godot_project/build/web/index.html</code></a></td><td>Build Web Godot (buka tab baru)</td></tr>
+<tr><td><a href="dist/Module4_Hersanda_submission.zip" target="_blank" rel="noopener"><code>dist/Module4_Hersanda_submission.zip</code></a></td><td>Zip submission utama</td></tr>
+<tr><td><a href="dist/Module4_Hersanda_web_build.zip" target="_blank" rel="noopener"><code>dist/Module4_Hersanda_web_build.zip</code></a></td><td>Zip build Web</td></tr></tbody>
+    </table>
+  </section>
+
+  <footer>
+    Dibuat otomatis oleh <code>make_dashboard.py</code> · commit <code>08c5b4f</code> · 9 Desember 2026.
+    Output Python dan Godot di halaman ini adalah hasil eksekusi ulang, bukan salinan manual.
+  </footer>
+
+</div>
+</body>
+</html>
