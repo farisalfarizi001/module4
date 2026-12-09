@@ -48,6 +48,8 @@
   .hero .sub { margin: 0 0 14px; font-size: 17px; color: #d7e5f2; }
   .hero .meta { margin: 0; color: #c5d8e8; font-size: 13px; }
   .hero .meta + .meta { margin-top: 2px; }
+  .hero-btn { margin-top: 16px; background: #fff; color: #17365d; }
+  .hero-btn:hover { background: #dce9f5; }
   nav.toc {
     display: flex; gap: 8px; flex-wrap: wrap; margin: 18px 0 0;
   }
@@ -142,6 +144,17 @@
   }
   .web-card h3 { margin: 0 0 4px; font-size: 17px; color: #17365d; }
   .web-card p { margin: 0; color: var(--muted); font-size: 13px; }
+  .game-box {
+    background: var(--card); border: 1px solid var(--line); border-radius: 14px;
+    box-shadow: var(--shadow); overflow: hidden;
+  }
+  .game-box .bar {
+    display: flex; justify-content: space-between; gap: 12px; align-items: center;
+    padding: 12px 16px; border-bottom: 1px solid var(--line); font-size: 13px; flex-wrap: wrap;
+  }
+  .game-box iframe {
+    width: 100%; height: clamp(420px, 62vw, 720px); border: 0; display: block; background: #0b1120;
+  }
   .keys { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 10px; }
   kbd {
     background: #eef3f8; border: 1px solid #c9d6e3; border-bottom-width: 2px;
@@ -175,6 +188,7 @@
     <p class="sub">Animasi, Kinematika &amp; Game Engine</p>
     <p class="meta">Hersanda · S1 Informatika Semester 5 · 9 Desember 2026</p>
     <p class="meta">Python 3.11.0 · Godot 4.7.2.stable · macOS</p>
+    <a class="btn hero-btn" href="#web">Lihat visual 3D ↓</a>
   </header>
 
   <nav class="toc">
@@ -183,7 +197,7 @@
     <a href="#godot">Godot</a>
     <a href="#visual">Screenshot</a>
     <a href="#report">Laporan PDF</a>
-    <a href="#web">Web build</a>
+    <a href="#web">Visual 3D</a>
     <a href="#files">Berkas</a>
   </nav>
 
@@ -203,7 +217,7 @@ python3 -m http.server 8000</pre>
       <div class="card"><span class="num">12</span><span class="lbl">halaman laporan</span><span class="hint">PDF final</span></div>
       <div class="card"><span class="num">300</span><span class="lbl">frame Godot</span><span class="hint">headless exit 0</span></div>
       <div class="card"><span class="num">38 MB</span><span class="lbl">WebAssembly</span><span class="hint">Web build siap</span></div>
-      <div class="card"><span class="num">8e5b9bb</span><span class="lbl">commit Git</span><span class="hint">main branch</span></div>
+      <div class="card"><span class="num">e0ff05b</span><span class="lbl">commit Git</span><span class="hint">main branch</span></div>
     </div>
   </section>
 
@@ -677,15 +691,15 @@ Godot RxRzRy gamma=90 (Y, not locked): max|M1-M2| = 0.0864924415946</pre>
 
   
   <section id="web">
-    <h2>5. Build Web Godot</h2>
-    <p class="section-lead">Build HTML5 non-threaded. Tekan tombol untuk membuka scene interaktif di tab baru; tunggu wasm 38 MB selesai dimuat.</p>
-    <div class="web-card">
-      <div>
-        <h3>Scene interaktif: arm, candi, walker, gimbal</h3>
-        <p>Gunakan keyboard setelah canvas aktif.</p>
-        <div class="keys"><kbd>C</kbd><span>ganti kamera</span> <kbd>Space</kbd><span>IK/FK</span> <kbd>F</kbd><span>foot-slide</span></div>
+    <h2>5. Visual 3D — build Web Godot</h2>
+    <p class="section-lead">Scene interaktif langsung di bawah ini. Tunggu wasm 38 MB selesai dimuat, klik canvas sekali, lalu tekan tombol keyboard.</p>
+    <div class="keys" style="margin: 0 0 12px"><kbd>C</kbd><span>ganti kamera</span> <kbd>Space</kbd><span>IK/FK</span> <kbd>F</kbd><span>foot-slide</span></div>
+    <div class="game-box">
+      <div class="bar">
+        <strong>Pusaka3D Temple Tour — scene langsung</strong>
+        <a class="btn secondary" href="godot_project/build/web/index.html" target="_blank" rel="noopener">Buka tab penuh →</a>
       </div>
-      <a class="btn" href="godot_project/build/web/index.html" target="_blank" rel="noopener">Buka build Web →</a>
+      <iframe src="godot_project/build/web/index.html" title="Visual 3D Godot — Modul 4" allow="fullscreen"></iframe>
     </div>
   </section>
 
@@ -707,7 +721,7 @@ Godot RxRzRy gamma=90 (Y, not locked): max|M1-M2| = 0.0864924415946</pre>
   </section>
 
   <footer>
-    Dibuat otomatis oleh <code>make_dashboard.py</code> · commit <code>8e5b9bb</code> · 9 Desember 2026.
+    Dibuat otomatis oleh <code>make_dashboard.py</code> · commit <code>e0ff05b</code> · 9 Desember 2026.
     Output Python dan Godot di halaman ini adalah hasil eksekusi ulang, bukan salinan manual.
   </footer>
 
