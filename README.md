@@ -36,7 +36,14 @@ python3 tests.py            # -> ALL CHECKS PASSED (76 ok: 40 reference + 36 stu
 `dashboard.html` collects every output in one page: the 76-test result, the
 full Python transcripts, the Godot headless log, the four Lab 3 screenshots,
 the 12-page PDF, and a button to open the Web build. It must be served over
-HTTP because the Web build needs `http://`, not `file://`:
+HTTP because the Web build needs `http://`, not `file://`.
+
+On macOS, double-click **`Buka Dashboard.command`**. It starts the server if
+needed and opens <http://localhost:8000/dashboard.html> in the browser. Keep
+the Terminal window open while using the dashboard; press Ctrl+C there to stop
+the server. The URL only works while this local server is running.
+
+Manual alternative:
 
 ```bash
 python3 -m http.server 8000
