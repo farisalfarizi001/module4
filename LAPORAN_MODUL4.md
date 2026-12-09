@@ -8,11 +8,12 @@
 **Tanggal praktikum:** ................................  
 **Toolchain:** macOS (darwin), Python 3.11.0, Godot 4.7.2.stable (headless + Web export, 9 Desember 2026)
 
-> Catatan: laporan ini adalah draf kerja. Ganti angka rantai "lampu meja"
-> dengan hasil ukur objek Anda sendiri bila memungkinkan, lalu perbarui
-> `fk.py`, `tests.py`, `my_lab4.py`, dan `godot_project/scripts/arm_kinematics.gd`.
-> Semua angka di bawah dihasilkan oleh kode di folder ini dan dapat
-> direproduksi dengan perintah di bagian akhir.
+> **Status rantai:** rantai 3-bone dalam laporan ini adalah **rantai rancangan
+> (designed chain)**, bukan hasil pengukuran lampu fisik. Modul memberi opsi
+> "ukur atau rancang", dan laporan ini memilih **rancang** dengan ukuran
+> 36/28/14 cm yang proporsional untuk lampu meja. Tidak ada klaim bahwa angka
+> ini berasal dari objek nyata. Semua angka di bawah dihasilkan oleh kode di
+> folder ini dan dapat direproduksi dengan perintah di bagian akhir.
 
 ---
 
@@ -20,7 +21,7 @@
 
 | Artefak | Berkas | Isi |
 |---|---|---|
-| Rantai 3-bone sendiri | `fk.py` (`MY_CHAIN_CM`) | lampu meja artikulasi 36/28/14 cm, sudut lokal +25°/−55°/+70° |
+| Rantai 3-bone sendiri | `fk.py` (`MY_CHAIN_CM`) | lampu meja artikulasi **rancangan** 36/28/14 cm, sudut lokal +25°/−55°/+70° |
 | IK dua solusi | `ik.py` | aturan cosinus, elbow-up dan elbow-down, verifikasi FK |
 | Spline sendiri | `spline.py`, `data/my_camera_path.json` | 7 titik kontrol, 61 sampel Catmull–Rom |
 | Quaternion & gimbal lock | `quaternion.py` | slerp, urutan `RzRyRx`, urutan alternatif `RxRzRy`, drift norm |
@@ -40,11 +41,18 @@
 ### 1.1 Objek yang dipilih
 
 Objek: **lampu meja artikulasi 3-bone** (pangkal → siku → pergelangan →
-kepala lampu). Karena saya belum mengukur lampu nyata, ini adalah **rancangan
-awal** yang dimensinya masuk akal untuk lampu meja; modul memperbolehkan
-"ukur atau rancang". Jika Anda mengukur lampu sendiri, ganti tiga panjang dan
-tiga sudut lokal di `fk.py`, lalu sesuaikan angka harapan di `tests.py` dan
-`my_lab4.py`.
+kepala lampu).
+
+**Status: rantai rancangan (designed chain), bukan hasil pengukuran objek
+fisik.** Modul memberi dua opsi, "ukur atau rancang"; saya memilih **rancang**
+karena tidak ada lampu artikulasi yang bisa diukur saat pengerjaan. Panjang
+36/28/14 cm dipilih agar total jangkauan 78 cm, proporsional untuk lampu meja
+dan cukup untuk memperlihatkan tekukan siku serta kepala lampu. Tidak ada
+klaim bahwa dimensi ini berasal dari lampu nyata.
+
+Jika ingin memakai ukuran objek nyata, ubah tiga panjang dan sudut lokal di
+`fk.py`, lalu sesuaikan angka harapan di `tests.py`, `my_lab4.py`, dan skrip
+Godot `arm_kinematics.gd`.
 
 | Link | Panjang | Sudut lokal | Sudut global |
 |---|---:|---:|---:|
@@ -757,8 +765,9 @@ perlu dilakukan; lihat `godot_project/VERIFIKASI.md`.
 ## 7. Checklist sebelum dikumpulkan
 
 - [ ] Isi NIM dan tanggal praktikum (versi Godot sudah 4.7.2).
-- [ ] Ganti rantai rancangan dengan ukuran objek nyata (atau tulis jelas
-      bahwa ini rantai rancangan).
+- [x] Rantai rancangan: opsi "tulis jelas" sudah dipenuhi di §1.1 dan catatan
+      pembuka — ukuran 36/28/14 cm adalah **rancangan**, bukan hasil ukur
+      objek nyata. (9 Desember 2026)
 - [x] Jalankan `python3 tests.py` → 76 ok. (9 Desember 2026)
 - [x] Jalankan `python3 my_lab4.py`, simpan output/CSV. (9 Desember 2026)
 - [ ] Buka Godot editor, cek visual, dan isi tabel final di `PREDIKSI_LAB3.md`

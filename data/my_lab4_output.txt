@@ -4,7 +4,7 @@ Python: 3.11.0
 ========================================================================
 LAB 1 - rantai 3-bone sendiri: lampu meja artikulasi (cm)
 ========================================================================
-Rancangan awal; ganti angka di fk.py dengan hasil ukur lampu/arm Anda.
+Rantai rancangan (bukan hasil ukur objek fisik); angka dapat diganti di fk.py.
 
 link  panjang    lokal   global     x (cm)     y (cm)
 base        -        -        -      0.000      0.000

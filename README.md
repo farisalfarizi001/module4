@@ -78,7 +78,7 @@ replace the reference examples:
 
 | File | Purpose |
 |---|---|
-| `fk.py` `MY_CHAIN_CM` | 3-bone desk-lamp chain (36/28/14 cm, +25/-55/+70 deg) |
+| `fk.py` `MY_CHAIN_CM` | 3-bone desk-lamp chain, **designed** (36/28/14 cm, +25/-55/+70 deg) |
 | `ik.py` `elbow_up=False` | mirrored elbow-down IK solution, both verified via FK |
 | `spline.py` `load_my_camera_path()` | 7-point personal camera path |
 | `data/my_camera_path.json` | 7 control points -> 61 Catmull-Rom samples |
@@ -86,7 +86,7 @@ replace the reference examples:
 | `foot_slide_bug.py` profile demo | stride changes mid-walk; constant speed fails |
 | `my_lab4.py` | prints every Lab 1-2 number and writes `data/my_camera_path_samples.csv` |
 | `data/my_lab4_output.txt` | captured 9 Dec 2026 output of `python3 my_lab4.py` |
-| `LAPORAN_MODUL4.md` | report draft with hand calculations, predictions, viva Q&A |
+| `LAPORAN_MODUL4.md` | final report with hand calculations, predictions, viva Q&A |
 | `godot_project/PREDIKSI_LAB3.md` | written prediction before opening Godot |
 | `godot_project/VERIFIKASI.md` | Godot controls, measurement table, export steps |
 | `godot_project/export_presets.cfg` | Web export preset (non-threaded, includes `*.json`) |

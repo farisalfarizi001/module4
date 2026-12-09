@@ -38,7 +38,7 @@ def print_header(title: str) -> None:
 
 def lab1_chain() -> None:
     print_header("LAB 1 - rantai 3-bone sendiri: lampu meja artikulasi (cm)")
-    print("Rancangan awal; ganti angka di fk.py dengan hasil ukur lampu/arm Anda.")
+    print("Rantai rancangan (bukan hasil ukur objek fisik); angka dapat diganti di fk.py.")
     print()
     print(f"{'link':>4} {'panjang':>8} {'lokal':>8} {'global':>8} "
           f"{'x (cm)':>10} {'y (cm)':>10}")

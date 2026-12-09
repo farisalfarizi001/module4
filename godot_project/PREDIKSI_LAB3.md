@@ -6,7 +6,8 @@ paling bawah.
 
 ## Rig/rantai yang dipakai
 
-Rantai 3-bone "lampu meja artikulasi" yang sama dengan Lab 1–2:
+Rantai 3-bone "lampu meja artikulasi" **rancangan** yang sama dengan Lab 1–2
+(bukan hasil ukur objek fisik):
 
 | Link | Panjang (cm) | Sudut lokal | Sudut global |
 |---|---:|---:|---:|

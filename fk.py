@@ -50,9 +50,11 @@ def running_example():
 # ---------------------------------------------------------------------------
 # Lab 1/2 student chain: a 3-bone articulated desk lamp, measured in cm.
 #
-# This is a *designed* chain (the practicum allows "ukur atau rancang").  If
-# you measure a real lamp/arm, replace these three lengths and local angles
-# with your own numbers and update MY_CHAIN_EXPECTED in tests.py / my_lab4.py.
+# This is explicitly a *designed* chain, not a measurement of a physical lamp
+# (the practicum allows "ukur atau rancang").  The dimensions below are a
+# proportional design for a desk lamp.  If you measure a real lamp/arm, replace
+# these three lengths and local angles and update MY_CHAIN_EXPECTED in
+# tests.py / my_lab4.py.
 # Local angles are relative to the parent link, exactly like fk.py's 2-bone
 # example: joint 2 bends -55 deg from link 1, and the lamp head bends +70 deg
 # from link 2.
